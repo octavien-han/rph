@@ -221,7 +221,7 @@ $("instagram-files").addEventListener("change", async (event) => {
     refreshImports();
     save();
     const added = state.imported.length - before;
-    $("import-status").textContent = `${added ? `Imported ${added} new view${added === 1 ? "" : "s"}.` : "No new views; duplicates ignored."} ${skipped ? `Skipped ${skipped} empty or unreadable file(s).` : ""}`.trim();
+    $("import-status").textContent = `${added ? `Imported ${added} new view${added === 1 ? "" : "s"}.` : "No new views; duplicates ignored."} ${skipped ? `Skipped ${skipped} file(s) without readable watch history.` : ""}`.trim();
     render();
   } finally {
     input.value = "";

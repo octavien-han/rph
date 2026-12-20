@@ -44,7 +44,7 @@ export async function readInstagramFiles(files, openZip) {
             skipped++;
           }
         }
-      } else if (/\.json$/i.test(file.name)) {
+      } else if (watchFile.test(file.name)) {
         addJSON(await file.text());
       } else {
         skipped++;

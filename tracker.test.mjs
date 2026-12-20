@@ -39,7 +39,7 @@ test("parses nested watch timestamps, discarding duplicates and invalid values",
   assert.deepEqual(parseWatchTimestamps(exportData), [(seconds - 60) * 1000, seconds * 1000]);
 });
 
-test("reads multiple JSON files and only watch history entries from a ZIP", async () => {
+test("reads only watch history from loose JSON and ZIP entries", async () => {
   const zip = new JSZip();
   zip.file("your_instagram_activity/posts_viewed_1.json", '[{"timestamp": 1700000000}, {"timestamp": 1700000001}]');
   zip.file("ads_information/ads_and_topics/videos_watched.json", '[{"timestamp": 1700000002}]');
@@ -48,9 +48,11 @@ test("reads multiple JSON files and only watch history entries from a ZIP", asyn
   const fixture = await readInstagramFiles([
     { name: "videos_watched.json", text: async () => '[{"timestamp": 1700000000}]' },
     { name: "archive.zip", arrayBuffer: async () => bytes },
-    { name: "broken.json", text: async () => '{' },
+    { name: "POSTS_VIEWED_2.JSON", text: async () => '[{"timestamp": 1700000004}]' },
+    { name: "liked_posts.json", text: async () => '[{"timestamp": 1700000005}]' },
+    { name: "videos_watched_3.json", text: async () => '{' },
   ], (archive) => JSZip.loadAsync(archive));
-  assert.deepEqual(fixture, { timestamps: [1700000000000, 1700000001000, 1700000002000], skipped: 1 });
+  assert.deepEqual(fixture, { timestamps: [1700000000000, 1700000001000, 1700000002000, 1700000004000], skipped: 2 });
 });
 
 test("infers sessions across short gaps and estimates isolated view time", () => {

@@ -6,7 +6,7 @@ An installable, offline-first Instagram reels-per-hour tracker for iPhone. It ru
 
 In Instagram, go to **Settings → Accounts Center → Your information and permissions → Download your information**, choose **JSON**, and select the export ZIP or the watch-history JSON files in Reel Pace. Import a newer export to refresh your daily, Monday–Sunday weekly, and seven-day history. Files are processed locally; only view timestamps and tracker data are saved on the device.
 
-Instagram's export can contain ads and other posts, and watch time is inferred, not measured. The ZIP importer reads `videos_watched.json` and `posts_viewed.json` (including numbered chunks); it merges identical timestamps and splits estimated sessions at gaps longer than the inactivity threshold, with 30 seconds estimated after the last view. The app uses local calendar boundaries and keeps manual sessions separate. This web app cannot live-monitor or record Instagram. Optional manual mode shows a current session and rolling ten-minute RPH, but isn't needed for imports.
+Instagram's export can contain ads and other posts, and watch time is inferred, not measured. The importer reads `videos_watched.json` and `posts_viewed.json` (including numbered chunks) from ZIPs or individual files; it merges identical timestamps and splits estimated sessions at gaps longer than the inactivity threshold, with 30 seconds estimated after the last view. The app uses local calendar boundaries and keeps manual sessions separate. This web app cannot live-monitor or record Instagram. Optional manual mode shows a current session and rolling ten-minute RPH, but isn't needed for imports.
 
 ## Run locally
 
