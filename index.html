@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#110f17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Reel Pace">
+  <title>Reel Pace — Reels per hour tracker</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./jszip.min.js"></script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <span class="brand-mark" aria-hidden="true">↗</span>
+      <div><p class="eyebrow">YOUR SCROLL, MEASURED</p><h1>Reel Pace</h1></div>
+      <a class="settings-link" href="#data">Settings</a>
+    </header>
+
+    <section class="card import-card" aria-labelledby="import-title">
+      <p class="eyebrow">NO TALLYING REQUIRED</p>
+      <h2 id="import-title">Import Instagram data</h2>
+      <p class="hint">Get daily and weekly rates from your Instagram export. Import a newer export to update your stats; this app cannot see Instagram live or record its screen.</p>
+      <label for="instagram-files" class="file-label">Choose Instagram export <span>ZIP or JSON files</span></label>
+      <input type="file" id="instagram-files" accept=".json,.zip,application/json,application/zip" multiple>
+      <p id="import-status" class="hint" role="status"></p>
+      <details>
+        <summary>How do I get my export?</summary>
+        <p class="hint">In Instagram, go to <strong>Settings → Accounts Center → Your information and permissions → Download your information</strong>. Choose JSON, then select the export ZIP or watch-history JSON files here.</p>
+      </details>
+    </section>
+
+    <section class="overview" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <h2 id="overview-title">Overview</h2>
+        <select id="source" aria-label="Overview and history data source">
+          <option value="instagram">Instagram import</option>
+          <option value="manual">Manual</option>
+        </select>
+      </div>
+      <p id="source-note" class="hint">Import your Instagram watch history to see estimated rates.</p>
+      <div class="summary">
+        <article class="card period"><h3>Today</h3><p class="metric"><span id="today-rate">—</span> <small>RPH</small></p><p id="today-detail" class="muted">0 reels · 0s</p></article>
+        <article class="card period"><h3>This week</h3><p class="metric"><span id="week-rate">—</span> <small>RPH</small></p><p id="week-detail" class="muted">0 reels · 0s</p></article>
+      </div>
+    </section>
+
+    <section class="card history" aria-labelledby="history-title">
+      <div class="section-heading"><h2 id="history-title">Last 7 days</h2><span id="history-source" class="muted">Instagram import</span></div>
+      <ol id="history-list"></ol>
+    </section>
+
+    <details class="session card">
+      <summary>Optional manual mode · Current RPH</summary>
+      <div class="section-heading">
+        <h2>Current RPH</h2>
+        <span class="badge" id="session-state">Idle</span>
+      </div>
+      <div class="hero-stat"><span id="current-rate">—</span><span class="unit">reels / hr</span></div>
+      <p class="muted" id="session-detail">0 reels · 0s watched</p>
+      <p class="rolling"><span>Last 10 minutes</span><strong id="rolling-rate">—</strong></p>
+      <button id="add" class="reel-button" type="button" disabled>+1 reel</button>
+      <div class="session-actions">
+        <button id="toggle" type="button">Start session</button>
+        <button id="undo" type="button" disabled>Undo last reel</button>
+      </div>
+      <p id="session-note" class="hint" role="status">Start a session to tally reels as you watch.</p>
+    </details>
+
+    <section id="data" class="card data" aria-labelledby="data-title">
+      <h2 id="data-title">Settings &amp; data</h2>
+      <label for="idle">Inactivity threshold</label>
+      <div class="idle-field">
+        <input type="number" id="idle" min="1" max="120" step="1" inputmode="numeric" value="10"> minutes
+      </div>
+      <p class="hint">An import starts a new estimated session after a gap longer than this. An idle manual session counts only up to 30 seconds after the last tally (or session start).</p>
+      <div class="settings-actions"><button id="export" type="button">Export tracker data</button><button id="reset" type="button">Reset all data</button></div>
+      <p id="storage-status" class="hint" role="status"></p>
+    </section>
+    <footer>On iPhone, open in Safari and use <strong>Share → Add to Home Screen</strong>. Your imports and sessions stay on this device.</footer>
+  </main>
+</body>
+</html>
