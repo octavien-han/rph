@@ -1,0 +1,100 @@
+import ActivityKit
+import RPHCore
+import SwiftUI
+import WidgetKit
+
+@main
+struct RPHWidgets: WidgetBundle {
+    var body: some Widget {
+        RPHLiveWidget()
+        RPHTodayWidget()
+    }
+}
+
+private struct RPHLiveWidget: Widget {
+    var body: some WidgetConfiguration {
+        ActivityConfiguration(for: RPHActivity.self) { context in
+            HStack {
+                VStack(alignment: .leading) {
+                    Text("Reels per hour").font(.headline)
+                    Text(context.isStale ? "Last reported · open RPH"
+                         : context.state.isTracking ? "\(context.state.count) detected" : "Waiting for broadcast")
+                        .font(.caption)
+                }
+                Spacer()
+                rate(context)
+            }
+            .padding()
+        } dynamicIsland: { context in
+            DynamicIsland {
+                DynamicIslandExpandedRegion(.leading) { rate(context) }
+                DynamicIslandExpandedRegion(.trailing) {
+                    Text("\(context.state.count) detected")
+                }
+                DynamicIslandExpandedRegion(.bottom) {
+                    Text(context.isStale ? "Open RPH to refresh" : "RPH Screen Broadcast").font(.caption)
+                }
+            } compactLeading: {
+                Text("\(context.state.count)").monospacedDigit()
+                    .accessibilityLabel("\(context.state.count) reels")
+            } compactTrailing: {
+                rate(context).font(.caption2)
+            } minimal: {
+                Image(systemName: "play.rectangle")
+                    .accessibilityLabel("Reels per hour")
+            }
+        }
+    }
+
+    private func rate(_ context: ActivityViewContext<RPHActivity>) -> some View {
+        Text("\(context.state.perHour, format: .number.precision(.fractionLength(0))) RPH")
+            .monospacedDigit()
+    }
+}
+
+private struct RPHTodayWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: SharedConfiguration.widgetKind, provider: TodayProvider()) { entry in
+            VStack(alignment: .leading, spacing: 4) {
+                Label("Today", systemImage: "play.rectangle").font(.headline)
+                if let pace = entry.pace {
+                    Text("\(pace.perHour, format: .number.precision(.fractionLength(0...1))) RPH")
+                        .font(.title2.bold().monospacedDigit())
+                        .minimumScaleFactor(0.6)
+                    Text("\(pace.count) detected").font(.caption)
+                } else {
+                    Text("Open RPH").font(.caption)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .containerBackground(.fill.tertiary, for: .widget)
+        }
+        .configurationDisplayName("Today’s Reels")
+        .description("An occasional snapshot of today’s reel count and pace.")
+        .supportedFamilies([.systemSmall])
+    }
+}
+
+private struct TodayProvider: TimelineProvider {
+    struct Entry: TimelineEntry {
+        let date: Date
+        let pace: Pace?
+    }
+
+    func placeholder(in context: Context) -> Entry { entry() }
+
+    func getSnapshot(in context: Context, completion: @escaping (Entry) -> Void) {
+        completion(entry())
+    }
+
+    func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> Void) {
+        let snapshot = entry()
+        completion(Timeline(entries: [snapshot], policy: .after(snapshot.date.addingTimeInterval(900))))
+    }
+
+    private func entry() -> Entry {
+        let now = Date()
+        let record = try? SharedConfiguration.makeStore().load()
+        return Entry(date: now, pace: record.map { PaceSummary(record: $0, now: now).today })
+    }
+}

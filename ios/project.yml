@@ -1,0 +1,126 @@
+name: RPH
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+configFiles:
+  Debug: Signing.xcconfig
+  Release: Signing.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) RPH_STORE_$(SHARED_STORE)"
+targets:
+  RPH:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - path: Shared
+        excludes: ["*.entitlements"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(RPH_BUNDLE_ID)"
+        CODE_SIGN_ENTITLEMENTS: Shared/$(SHARED_STORE).entitlements
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: RPH
+        NSSupportsLiveActivities: true
+        RPHAppGroup: "$(RPH_APP_GROUP)"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    dependencies:
+      - target: RPHCore
+      - target: RPHBroadcast
+      - target: RPHWidgets
+  RPHBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Broadcast
+      - path: Shared
+        excludes: ["*.entitlements"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(RPH_BUNDLE_ID).broadcast"
+        CODE_SIGN_ENTITLEMENTS: Shared/$(SHARED_STORE).entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+    info:
+      path: Broadcast/Info.plist
+      properties:
+        CFBundleDisplayName: RPH
+        RPHAppGroup: "$(RPH_APP_GROUP)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).SampleHandler"
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    dependencies:
+      - target: RPHCore
+  RPHWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - LiveActivity
+      - path: Shared
+        excludes: ["*.entitlements"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(RPH_BUNDLE_ID).widgets"
+        CODE_SIGN_ENTITLEMENTS: Shared/$(SHARED_STORE).entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+    info:
+      path: LiveActivity/Info.plist
+      properties:
+        CFBundleDisplayName: RPH Widgets
+        RPHAppGroup: "$(RPH_APP_GROUP)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    dependencies:
+      - target: RPHCore
+  RPHCore:
+    type: library.static
+    platform: iOS
+    sources: [Core]
+    settings:
+      base:
+        APPLICATION_EXTENSION_API_ONLY: YES
+        DEFINES_MODULE: YES
+  RPHCoreTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(RPH_BUNDLE_ID).coretests"
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: RPHCore
+  RPHStoreTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [StoreTests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(RPH_BUNDLE_ID).storetests"
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: RPH
+      - target: RPHCore
+schemes:
+  RPH:
+    build:
+      targets:
+        RPH: all
+    test:
+      targets: [RPHCoreTests, RPHStoreTests]
+fileGroups:
+  - Shared/appgroup.entitlements
+  - Shared/keychain.entitlements
+  - Signing.xcconfig

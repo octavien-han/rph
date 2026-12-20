@@ -1,0 +1,1019 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		08FC4693DC5AD0DBAEE86429 /* libRPHCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C6E701EBBB91CB118B7090B8 /* libRPHCore.a */; };
+		119A1921C2E49177E2B499DC /* ReelDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666DE8C5FA340D2686ADD1C0 /* ReelDetectorTests.swift */; };
+		30EDE6E39F57B637A121F997 /* PaceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 024964F16585CA9BBB4BE326 /* PaceTests.swift */; };
+		4BA1937B049D205F161DC1E4 /* libRPHCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C6E701EBBB91CB118B7090B8 /* libRPHCore.a */; };
+		5E7ACCF431B21A816CA0DBA0 /* RPHBroadcast.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2D5CF571D485F46B8F5255B4 /* RPHBroadcast.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		70CF17DCAF666F77259DAF92 /* TrackingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC16F6364FD30C7B15774ADE /* TrackingStore.swift */; };
+		85612D7521FCD457BA5BAF19 /* libRPHCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C6E701EBBB91CB118B7090B8 /* libRPHCore.a */; };
+		90888A933FAD3F456C5A6F3E /* RPHApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A7C348AA782C243B64E8706 /* RPHApp.swift */; };
+		98BFC3544770F4B4E0DBB4E1 /* TrackingRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A10B417EFE83D059077867E /* TrackingRecord.swift */; };
+		9C58EEF5C3777EEF7640B9EE /* TrackingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC16F6364FD30C7B15774ADE /* TrackingStore.swift */; };
+		9DE06F830A444297DB6BB944 /* RPHWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3305A595AF77EC924DBE3AAE /* RPHWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AC9A52BD15B1076185D77612 /* RPHWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19EC4370A71E9705B9C1A41 /* RPHWidgets.swift */; };
+		B7B8F3D7CF70BB192010A88F /* TrackingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC16F6364FD30C7B15774ADE /* TrackingStore.swift */; };
+		C398614CFBB7F76A38CE8318 /* RPHActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80804E5B7510EC7A1B85A566 /* RPHActivity.swift */; };
+		C7A59D6028F371035D132AA3 /* TrackingStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9CC0FDFC923CC50B35E402B /* TrackingStoreTests.swift */; };
+		C7D233BA8887E95D839487A4 /* ReelDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E97435D6141338BC98FB13 /* ReelDetector.swift */; };
+		C88EF6BCB4A7544147A0BA69 /* libRPHCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C6E701EBBB91CB118B7090B8 /* libRPHCore.a */; };
+		D38F24E958346AD5F2FE2D42 /* libRPHCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C6E701EBBB91CB118B7090B8 /* libRPHCore.a */; };
+		D6E2B5A3D70EAF6009941FCA /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B9EED74F4B213F08F19EA40 /* SampleHandler.swift */; };
+		DB884517B3F914AE88304C03 /* RPHActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80804E5B7510EC7A1B85A566 /* RPHActivity.swift */; };
+		FBA0ECF293F954CA2B498741 /* RPHActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80804E5B7510EC7A1B85A566 /* RPHActivity.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		29F70C291C73218E57F28099 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 892EC713D4B0900BD8D3F880 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0F42ECA20CFB471C48029EB4;
+			remoteInfo = RPHCore;
+		};
+		544114998012C19A6400B0CD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 892EC713D4B0900BD8D3F880 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 980BF3F7269656AD0088B13E;
+			remoteInfo = RPH;
+		};
+		562A8B018CC925D889F2B8D9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 892EC713D4B0900BD8D3F880 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0F42ECA20CFB471C48029EB4;
+			remoteInfo = RPHCore;
+		};
+		80D7AF45FA58F5B83CF90085 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 892EC713D4B0900BD8D3F880 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0F42ECA20CFB471C48029EB4;
+			remoteInfo = RPHCore;
+		};
+		BF96CD8BD2C619AA4D1413BE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 892EC713D4B0900BD8D3F880 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0F42ECA20CFB471C48029EB4;
+			remoteInfo = RPHCore;
+		};
+		CE2EC7DB0E151F7D2FDE0956 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 892EC713D4B0900BD8D3F880 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C36394F39373CFF88FE8A09B;
+			remoteInfo = RPHBroadcast;
+		};
+		ED1404F3AB9BC6D092547B2D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 892EC713D4B0900BD8D3F880 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0F42ECA20CFB471C48029EB4;
+			remoteInfo = RPHCore;
+		};
+		ED2D8E064EE932AC1DB859BB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 892EC713D4B0900BD8D3F880 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 785DD926CE6BEBC1A76BE3F4;
+			remoteInfo = RPHWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		752EC2FB46E62C0306F7B4DC /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5E7ACCF431B21A816CA0DBA0 /* RPHBroadcast.appex in Embed Foundation Extensions */,
+				9DE06F830A444297DB6BB944 /* RPHWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		024964F16585CA9BBB4BE326 /* PaceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaceTests.swift; sourceTree = "<group>"; };
+		2A7C348AA782C243B64E8706 /* RPHApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RPHApp.swift; sourceTree = "<group>"; };
+		2D5CF571D485F46B8F5255B4 /* RPHBroadcast.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = RPHBroadcast.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		3305A595AF77EC924DBE3AAE /* RPHWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = RPHWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A10B417EFE83D059077867E /* TrackingRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingRecord.swift; sourceTree = "<group>"; };
+		50C8AC1DFAD547EB4A189A39 /* RPHCoreTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RPHCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		661F39D2329E0E7A6FEF3319 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		666DE8C5FA340D2686ADD1C0 /* ReelDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReelDetectorTests.swift; sourceTree = "<group>"; };
+		7A7A7FB65D5660FBD530CCAA /* RPHStoreTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RPHStoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		80804E5B7510EC7A1B85A566 /* RPHActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RPHActivity.swift; sourceTree = "<group>"; };
+		844C36A041AB9164A21B86D6 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		8DC5358EF1FA350E283384FB /* RPH.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RPH.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		94711C1C835AAF0D0F6A9F49 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		9B9EED74F4B213F08F19EA40 /* SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleHandler.swift; sourceTree = "<group>"; };
+		B19EC4370A71E9705B9C1A41 /* RPHWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RPHWidgets.swift; sourceTree = "<group>"; };
+		B2C2C33444A45163A0E103AD /* appgroup.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = appgroup.entitlements; sourceTree = "<group>"; };
+		B9CC0FDFC923CC50B35E402B /* TrackingStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingStoreTests.swift; sourceTree = "<group>"; };
+		C0E97435D6141338BC98FB13 /* ReelDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReelDetector.swift; sourceTree = "<group>"; };
+		C6E701EBBB91CB118B7090B8 /* libRPHCore.a */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = archive.ar; path = libRPHCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		DF47F80658B8C8E9B01B480F /* keychain.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = keychain.entitlements; sourceTree = "<group>"; };
+		EC16F6364FD30C7B15774ADE /* TrackingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingStore.swift; sourceTree = "<group>"; };
+		FA54B83BC0D502482FDBEA43 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2EB3782EF19DB3FDF43B72C2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D38F24E958346AD5F2FE2D42 /* libRPHCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		546491A63AD3B513DF9CE687 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4BA1937B049D205F161DC1E4 /* libRPHCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B847C37939C47500D6E002FA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				08FC4693DC5AD0DBAEE86429 /* libRPHCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B90238A3C204FB17BE35F657 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				85612D7521FCD457BA5BAF19 /* libRPHCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F01DEE8F908C4D5C2EE8CD83 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C88EF6BCB4A7544147A0BA69 /* libRPHCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1D953E2E091432D252A70DEB /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				844C36A041AB9164A21B86D6 /* Signing.xcconfig */,
+			);
+			name = ios;
+			path = .;
+			sourceTree = "<group>";
+		};
+		3F4D085A98F4FA4C58601CE0 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				024964F16585CA9BBB4BE326 /* PaceTests.swift */,
+				666DE8C5FA340D2686ADD1C0 /* ReelDetectorTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		555993CFB75CD3248BF1CF06 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B2C2C33444A45163A0E103AD /* appgroup.entitlements */,
+				DF47F80658B8C8E9B01B480F /* keychain.entitlements */,
+				80804E5B7510EC7A1B85A566 /* RPHActivity.swift */,
+				EC16F6364FD30C7B15774ADE /* TrackingStore.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		61822D0F3DDFA69665DF8DF0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C6E701EBBB91CB118B7090B8 /* libRPHCore.a */,
+				8DC5358EF1FA350E283384FB /* RPH.app */,
+				2D5CF571D485F46B8F5255B4 /* RPHBroadcast.appex */,
+				50C8AC1DFAD547EB4A189A39 /* RPHCoreTests.xctest */,
+				7A7A7FB65D5660FBD530CCAA /* RPHStoreTests.xctest */,
+				3305A595AF77EC924DBE3AAE /* RPHWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A9484E4909A730127736A38E /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				C0E97435D6141338BC98FB13 /* ReelDetector.swift */,
+				3A10B417EFE83D059077867E /* TrackingRecord.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		BA448A9CDE1C15048F975E73 /* StoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				B9CC0FDFC923CC50B35E402B /* TrackingStoreTests.swift */,
+			);
+			path = StoreTests;
+			sourceTree = "<group>";
+		};
+		C43854A41647B537789C4068 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				FA54B83BC0D502482FDBEA43 /* Info.plist */,
+				2A7C348AA782C243B64E8706 /* RPHApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D495ADCBEC1ABCC84977841E = {
+			isa = PBXGroup;
+			children = (
+				C43854A41647B537789C4068 /* App */,
+				E199EDF0A494E98FD6E81098 /* Broadcast */,
+				A9484E4909A730127736A38E /* Core */,
+				1D953E2E091432D252A70DEB /* ios */,
+				D7C9D66739E4A55C5D215B6E /* LiveActivity */,
+				555993CFB75CD3248BF1CF06 /* Shared */,
+				BA448A9CDE1C15048F975E73 /* StoreTests */,
+				3F4D085A98F4FA4C58601CE0 /* Tests */,
+				61822D0F3DDFA69665DF8DF0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D7C9D66739E4A55C5D215B6E /* LiveActivity */ = {
+			isa = PBXGroup;
+			children = (
+				94711C1C835AAF0D0F6A9F49 /* Info.plist */,
+				B19EC4370A71E9705B9C1A41 /* RPHWidgets.swift */,
+			);
+			path = LiveActivity;
+			sourceTree = "<group>";
+		};
+		E199EDF0A494E98FD6E81098 /* Broadcast */ = {
+			isa = PBXGroup;
+			children = (
+				661F39D2329E0E7A6FEF3319 /* Info.plist */,
+				9B9EED74F4B213F08F19EA40 /* SampleHandler.swift */,
+			);
+			path = Broadcast;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0F42ECA20CFB471C48029EB4 /* RPHCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 764CB1A4C07DB299CE6DCDBA /* Build configuration list for PBXNativeTarget "RPHCore" */;
+			buildPhases = (
+				11D192517D58E30CC749F898 /* Sources */,
+				2CEC3441CDB593D047544EBE /* Copy Swift Objective-C Interface Header */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RPHCore;
+			packageProductDependencies = (
+			);
+			productName = RPHCore;
+			productReference = C6E701EBBB91CB118B7090B8 /* libRPHCore.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		32D0C3F6B6F1F247EADE7C8F /* RPHCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 51E22FBCEEB000BECCCE9BDE /* Build configuration list for PBXNativeTarget "RPHCoreTests" */;
+			buildPhases = (
+				CFA5A66BCB7D9AD0F47D9B75 /* Sources */,
+				F01DEE8F908C4D5C2EE8CD83 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E019EC58DAEE133F9CBFB6C0 /* PBXTargetDependency */,
+			);
+			name = RPHCoreTests;
+			packageProductDependencies = (
+			);
+			productName = RPHCoreTests;
+			productReference = 50C8AC1DFAD547EB4A189A39 /* RPHCoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		785DD926CE6BEBC1A76BE3F4 /* RPHWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1C4F0436E71A496C2FAB4991 /* Build configuration list for PBXNativeTarget "RPHWidgets" */;
+			buildPhases = (
+				216B22A4B79F2ACF5BE8F931 /* Sources */,
+				B847C37939C47500D6E002FA /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2849469057F48A8FCCB41DF1 /* PBXTargetDependency */,
+			);
+			name = RPHWidgets;
+			packageProductDependencies = (
+			);
+			productName = RPHWidgets;
+			productReference = 3305A595AF77EC924DBE3AAE /* RPHWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		980BF3F7269656AD0088B13E /* RPH */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB2A551533AC355E6B195110 /* Build configuration list for PBXNativeTarget "RPH" */;
+			buildPhases = (
+				AFD5C2ADFFAEEC11C1FF1C80 /* Sources */,
+				546491A63AD3B513DF9CE687 /* Frameworks */,
+				752EC2FB46E62C0306F7B4DC /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				02A2C093027F809ADBFCFCD3 /* PBXTargetDependency */,
+				917FD91110483F7AC5FA5A0F /* PBXTargetDependency */,
+				898044D1844D31DAD35E7AAC /* PBXTargetDependency */,
+			);
+			name = RPH;
+			packageProductDependencies = (
+			);
+			productName = RPH;
+			productReference = 8DC5358EF1FA350E283384FB /* RPH.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C36394F39373CFF88FE8A09B /* RPHBroadcast */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 59DF95C329C22CF0C10A10EC /* Build configuration list for PBXNativeTarget "RPHBroadcast" */;
+			buildPhases = (
+				227381FE9B83B7296F8EFA8F /* Sources */,
+				2EB3782EF19DB3FDF43B72C2 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9BE2D9FD6DCB92B0A9056FD8 /* PBXTargetDependency */,
+			);
+			name = RPHBroadcast;
+			packageProductDependencies = (
+			);
+			productName = RPHBroadcast;
+			productReference = 2D5CF571D485F46B8F5255B4 /* RPHBroadcast.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		D95D86C25E42426A641236D8 /* RPHStoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2A16F76044738553B5EC73E1 /* Build configuration list for PBXNativeTarget "RPHStoreTests" */;
+			buildPhases = (
+				3F729131413E3972668963DC /* Sources */,
+				B90238A3C204FB17BE35F657 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B7D2113D6DD1D495B3AE5254 /* PBXTargetDependency */,
+				2681C5B228AD314ECD236E10 /* PBXTargetDependency */,
+			);
+			name = RPHStoreTests;
+			packageProductDependencies = (
+			);
+			productName = RPHStoreTests;
+			productReference = 7A7A7FB65D5660FBD530CCAA /* RPHStoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		892EC713D4B0900BD8D3F880 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0F42ECA20CFB471C48029EB4 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					32D0C3F6B6F1F247EADE7C8F = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					785DD926CE6BEBC1A76BE3F4 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					980BF3F7269656AD0088B13E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					C36394F39373CFF88FE8A09B = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					D95D86C25E42426A641236D8 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = E37F13913733459578B0CF8F /* Build configuration list for PBXProject "RPH" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D495ADCBEC1ABCC84977841E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 61822D0F3DDFA69665DF8DF0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				980BF3F7269656AD0088B13E /* RPH */,
+				C36394F39373CFF88FE8A09B /* RPHBroadcast */,
+				785DD926CE6BEBC1A76BE3F4 /* RPHWidgets */,
+				0F42ECA20CFB471C48029EB4 /* RPHCore */,
+				32D0C3F6B6F1F247EADE7C8F /* RPHCoreTests */,
+				D95D86C25E42426A641236D8 /* RPHStoreTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		2CEC3441CDB593D047544EBE /* Copy Swift Objective-C Interface Header */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(DERIVED_SOURCES_DIR)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			name = "Copy Swift Objective-C Interface Header";
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/include/$(PRODUCT_MODULE_NAME)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "ditto \"${SCRIPT_INPUT_FILE_0}\" \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		11D192517D58E30CC749F898 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C7D233BA8887E95D839487A4 /* ReelDetector.swift in Sources */,
+				98BFC3544770F4B4E0DBB4E1 /* TrackingRecord.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		216B22A4B79F2ACF5BE8F931 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FBA0ECF293F954CA2B498741 /* RPHActivity.swift in Sources */,
+				AC9A52BD15B1076185D77612 /* RPHWidgets.swift in Sources */,
+				B7B8F3D7CF70BB192010A88F /* TrackingStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		227381FE9B83B7296F8EFA8F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C398614CFBB7F76A38CE8318 /* RPHActivity.swift in Sources */,
+				D6E2B5A3D70EAF6009941FCA /* SampleHandler.swift in Sources */,
+				9C58EEF5C3777EEF7640B9EE /* TrackingStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3F729131413E3972668963DC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C7A59D6028F371035D132AA3 /* TrackingStoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AFD5C2ADFFAEEC11C1FF1C80 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB884517B3F914AE88304C03 /* RPHActivity.swift in Sources */,
+				90888A933FAD3F456C5A6F3E /* RPHApp.swift in Sources */,
+				70CF17DCAF666F77259DAF92 /* TrackingStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CFA5A66BCB7D9AD0F47D9B75 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				30EDE6E39F57B637A121F997 /* PaceTests.swift in Sources */,
+				119A1921C2E49177E2B499DC /* ReelDetectorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		02A2C093027F809ADBFCFCD3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0F42ECA20CFB471C48029EB4 /* RPHCore */;
+			targetProxy = BF96CD8BD2C619AA4D1413BE /* PBXContainerItemProxy */;
+		};
+		2681C5B228AD314ECD236E10 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0F42ECA20CFB471C48029EB4 /* RPHCore */;
+			targetProxy = 29F70C291C73218E57F28099 /* PBXContainerItemProxy */;
+		};
+		2849469057F48A8FCCB41DF1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0F42ECA20CFB471C48029EB4 /* RPHCore */;
+			targetProxy = ED1404F3AB9BC6D092547B2D /* PBXContainerItemProxy */;
+		};
+		898044D1844D31DAD35E7AAC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 785DD926CE6BEBC1A76BE3F4 /* RPHWidgets */;
+			targetProxy = ED2D8E064EE932AC1DB859BB /* PBXContainerItemProxy */;
+		};
+		917FD91110483F7AC5FA5A0F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C36394F39373CFF88FE8A09B /* RPHBroadcast */;
+			targetProxy = CE2EC7DB0E151F7D2FDE0956 /* PBXContainerItemProxy */;
+		};
+		9BE2D9FD6DCB92B0A9056FD8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0F42ECA20CFB471C48029EB4 /* RPHCore */;
+			targetProxy = 80D7AF45FA58F5B83CF90085 /* PBXContainerItemProxy */;
+		};
+		B7D2113D6DD1D495B3AE5254 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 980BF3F7269656AD0088B13E /* RPH */;
+			targetProxy = 544114998012C19A6400B0CD /* PBXContainerItemProxy */;
+		};
+		E019EC58DAEE133F9CBFB6C0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0F42ECA20CFB471C48029EB4 /* RPHCore */;
+			targetProxy = 562A8B018CC925D889F2B8D9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		339F743145CA23CB3533F7B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "Shared/$(SHARED_STORE).entitlements";
+				INFOPLIST_FILE = LiveActivity/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RPH_BUNDLE_ID).widgets";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		34F53D077161B80F6B7E468A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 844C36A041AB9164A21B86D6 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) RPH_STORE_$(SHARED_STORE)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		582F7879A850FF21AEA51111 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RPH_BUNDLE_ID).storetests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RPH.app/RPH";
+			};
+			name = Release;
+		};
+		6629C7B53FC1D9532C008976 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "Shared/$(SHARED_STORE).entitlements";
+				INFOPLIST_FILE = Broadcast/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RPH_BUNDLE_ID).broadcast";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7AA7ECBD9FAB3432DBA38D18 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				DEFINES_MODULE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		80212251DAB0CBA87B9ECA27 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RPH_BUNDLE_ID).coretests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		845758BE1EC34D2458063202 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "Shared/$(SHARED_STORE).entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RPH_BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		86C898E605A3B5C3ED09467B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RPH_BUNDLE_ID).storetests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RPH.app/RPH";
+			};
+			name = Debug;
+		};
+		9C2B5283EF2628784E182050 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RPH_BUNDLE_ID).coretests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D4799B1D19370C50455851C2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 844C36A041AB9164A21B86D6 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) RPH_STORE_$(SHARED_STORE)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E8EADAFFD9CF8933F7A09CA1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				DEFINES_MODULE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EF3400F5EB1C131D8107E9B2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "Shared/$(SHARED_STORE).entitlements";
+				INFOPLIST_FILE = LiveActivity/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RPH_BUNDLE_ID).widgets";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F44740EC21C99A559946EAD4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "Shared/$(SHARED_STORE).entitlements";
+				INFOPLIST_FILE = Broadcast/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RPH_BUNDLE_ID).broadcast";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FD7171A820F782307236501E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "Shared/$(SHARED_STORE).entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RPH_BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1C4F0436E71A496C2FAB4991 /* Build configuration list for PBXNativeTarget "RPHWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				339F743145CA23CB3533F7B2 /* Debug */,
+				EF3400F5EB1C131D8107E9B2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2A16F76044738553B5EC73E1 /* Build configuration list for PBXNativeTarget "RPHStoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				86C898E605A3B5C3ED09467B /* Debug */,
+				582F7879A850FF21AEA51111 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		51E22FBCEEB000BECCCE9BDE /* Build configuration list for PBXNativeTarget "RPHCoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9C2B5283EF2628784E182050 /* Debug */,
+				80212251DAB0CBA87B9ECA27 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		59DF95C329C22CF0C10A10EC /* Build configuration list for PBXNativeTarget "RPHBroadcast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6629C7B53FC1D9532C008976 /* Debug */,
+				F44740EC21C99A559946EAD4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		764CB1A4C07DB299CE6DCDBA /* Build configuration list for PBXNativeTarget "RPHCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E8EADAFFD9CF8933F7A09CA1 /* Debug */,
+				7AA7ECBD9FAB3432DBA38D18 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AB2A551533AC355E6B195110 /* Build configuration list for PBXNativeTarget "RPH" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FD7171A820F782307236501E /* Debug */,
+				845758BE1EC34D2458063202 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E37F13913733459578B0CF8F /* Build configuration list for PBXProject "RPH" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D4799B1D19370C50455851C2 /* Debug */,
+				34F53D077161B80F6B7E468A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 892EC713D4B0900BD8D3F880 /* Project object */;
+}

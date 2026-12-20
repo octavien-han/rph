@@ -1,0 +1,71 @@
+import XCTest
+import RPHCore
+
+final class ReelDetectorTests: XCTestCase {
+    private let frameSize = ReelDetector.width * ReelDetector.height
+
+    func testFullScreenCutAfterSettling() {
+        var detector = ReelDetector()
+        let dark = [UInt8](repeating: 30, count: frameSize)
+        let bright = [UInt8](repeating: 205, count: frameSize)
+        XCTAssertFalse(detector.ingest(dark, at: 0))
+        XCTAssertFalse(detector.ingest(bright, at: 0.15))
+        XCTAssertFalse(detector.ingest(bright, at: 0.30))
+        XCTAssertTrue(detector.ingest(bright, at: 0.45))
+        XCTAssertFalse(detector.ingest(bright, at: 0.60))
+    }
+
+    func testVerticalSwipeCountsOnlyAfterSettling() {
+        let width = ReelDetector.width
+        let height = ReelDetector.height
+        let old = (0..<frameSize).map { UInt8(($0 / width * 23 + $0 % width * 7) % 211) }
+        let new = [UInt8](repeating: 235, count: frameSize)
+        func swipe(_ shift: Int) -> [UInt8] {
+            Array(old[(shift * width)...]) + Array(new[..<(shift * width)])
+        }
+        var detector = ReelDetector()
+        let frames = [old, swipe(8), swipe(16), swipe(24), new, new, new]
+        XCTAssertEqual(frames.enumerated().map {
+            detector.ingest($0.element, at: Double($0.offset) * 0.15)
+        }, [false, false, false, false, false, false, true])
+        XCTAssertEqual(swipe(24).count, width * height)
+    }
+
+    func testStaticFrameWithChromeChangesAndNoiseDoesNotCount() {
+        var detector = ReelDetector()
+        let frames = (0..<15).map { index in
+            (0..<frameSize).map { pixel -> UInt8 in
+                if pixel / ReelDetector.width < 7 || pixel % ReelDetector.width >= 26 {
+                    return index.isMultiple(of: 2) ? 0 : 255
+                }
+                return UInt8(100 + (pixel + index) % 9)
+            }
+        }
+        XCTAssertFalse(frames.enumerated().map {
+            detector.ingest($0.element, at: Double($0.offset) * 0.15)
+        }.contains(true))
+    }
+
+    func testDebounceAndDiscontinuity() {
+        var detector = ReelDetector()
+        let dark = [UInt8](repeating: 30, count: frameSize)
+        let bright = [UInt8](repeating: 205, count: frameSize)
+        let frames = [dark, bright, bright, bright, dark, dark, dark]
+        XCTAssertEqual(frames.enumerated().map {
+            detector.ingest($0.element, at: Double($0.offset) * 0.15)
+        }, [false, false, false, true, false, false, false])
+        XCTAssertFalse(detector.ingest(bright, at: 3))
+        XCTAssertFalse(detector.ingest(bright, at: 3.3))
+        XCTAssertFalse(detector.ingest(dark, at: 3.45))
+        XCTAssertTrue(detector.ingest(dark, at: 3.75))
+    }
+
+    func testTransitionReturningToOriginalContentDoesNotCount() {
+        var detector = ReelDetector()
+        let dark = [UInt8](repeating: 30, count: frameSize)
+        let bright = [UInt8](repeating: 205, count: frameSize)
+        XCTAssertEqual([dark, bright, dark, dark, dark].enumerated().map {
+            detector.ingest($0.element, at: Double($0.offset) * 0.15)
+        }, Array(repeating: false, count: 5))
+    }
+}

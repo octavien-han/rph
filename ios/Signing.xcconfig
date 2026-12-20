@@ -1,0 +1,8 @@
+// Change this to a unique reverse-DNS name before installing on a device.
+RPH_BUNDLE_ID = com.example.rph
+RPH_APP_GROUP = group.$(RPH_BUNDLE_ID)
+RPH_KEYCHAIN_GROUP = $(RPH_BUNDLE_ID).shared
+// Use keychain if Personal Team signing rejects the App Groups capability.
+SHARED_STORE = appgroup
+// Select your Personal Team in Xcode, or put its Team ID here for all targets.
+DEVELOPMENT_TEAM =
