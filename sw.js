@@ -1,4 +1,4 @@
-const CACHE = "reel-pace-shell-v1";
+const CACHE = "reel-pace-shell-v2";
 const SHELL = [
   "./", "./index.html", "./style.css", "./app.mjs", "./stats.mjs", "./instagram.mjs",
   "./jszip.min.js", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png",

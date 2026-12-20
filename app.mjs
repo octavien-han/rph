@@ -7,18 +7,33 @@ const $ = (id) => document.getElementById(id);
 const rates = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 const dates = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" });
 let state = { ...DEFAULTS };
-try {
-  const stored = JSON.parse(localStorage.getItem(KEY));
-  if (stored) state = { ...state, ...stored };
-} catch {
-  $("storage-status").textContent = "Saved data could not be loaded.";
-}
-let imported = inferSessions(state.imported, state.idle);
+let savedSnapshot = null;
+let imported = [];
 let wasIdle = false;
+
+function syncStorage() {
+  try {
+    const snapshot = localStorage.getItem(KEY);
+    if (snapshot === savedSnapshot) return false;
+    state = { ...DEFAULTS, ...JSON.parse(snapshot) };
+    savedSnapshot = snapshot;
+    $("idle").value = state.idle;
+    $("source").value = state.source;
+    wasIdle = Boolean(state.manual.at(-1)?.autoStopped);
+    refreshImports();
+    $("storage-status").textContent = "";
+    return true;
+  } catch {
+    $("storage-status").textContent = "Saved data could not be loaded.";
+    return false;
+  }
+}
 
 function save() {
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    const snapshot = JSON.stringify(state);
+    localStorage.setItem(KEY, snapshot);
+    savedSnapshot = snapshot;
     $("storage-status").textContent = "";
   } catch {
     $("storage-status").textContent = "Could not save on this device. Export your data before closing.";
@@ -90,6 +105,8 @@ function paintStats(now) {
 }
 
 function render(now = Date.now(), refresh = true) {
+  const before = active();
+  if (before && stopIfIdle(before, now, state.idle) !== before && syncStorage()) refresh = true;
   expire(now);
   const session = active();
   const current = session ? summarize([session], session.start, now + 1, now) : { count: 0, duration: 0, rate: null };
@@ -123,6 +140,7 @@ $("history-list").append(...history);
 let lastPaintDay;
 
 $("toggle").addEventListener("click", () => {
+  syncStorage();
   const now = Date.now();
   expire(now);
   const session = active();
@@ -134,6 +152,7 @@ $("toggle").addEventListener("click", () => {
 });
 
 $("add").addEventListener("click", () => {
+  syncStorage();
   const now = Date.now();
   expire(now);
   const session = active();
@@ -147,6 +166,7 @@ $("add").addEventListener("click", () => {
 });
 
 $("undo").addEventListener("click", () => {
+  syncStorage();
   const now = Date.now();
   expire(now);
   const session = state.manual.findLast((item) => item.reels.length);
@@ -159,21 +179,24 @@ $("undo").addEventListener("click", () => {
   render(now);
 });
 
-$("source").value = state.source;
 $("source").addEventListener("change", (event) => {
-  state.source = event.target.value;
+  const source = event.target.value;
+  syncStorage();
+  state.source = event.target.value = source;
   save();
   render();
 });
 
-$("idle").value = state.idle;
 $("idle").addEventListener("change", (event) => {
   const input = event.target;
-  if (!input.value || !input.validity.valid) {
+  const idle = input.validity.valid ? input.valueAsNumber : NaN;
+  const changed = syncStorage();
+  if (!Number.isFinite(idle)) {
     input.value = state.idle;
+    if (changed) render();
     return;
   }
-  state.idle = input.valueAsNumber;
+  state.idle = input.value = idle;
   refreshImports();
   save();
   render();
@@ -191,6 +214,7 @@ $("instagram-files").addEventListener("change", async (event) => {
       $("import-status").textContent = "No watch history found. Choose an Instagram JSON export containing videos_watched or posts_viewed.";
       return;
     }
+    syncStorage();
     const before = state.imported.length;
     state.imported = [...new Set([...state.imported, ...timestamps])].sort((a, b) => a - b);
     state.source = $("source").value = "instagram";
@@ -207,6 +231,7 @@ $("instagram-files").addEventListener("change", async (event) => {
 });
 
 $("export").addEventListener("click", () => {
+  syncStorage();
   expire(Date.now());
   const url = URL.createObjectURL(new Blob([JSON.stringify({ version: 1, ...state }, null, 2)], { type: "application/json" }));
   const link = document.createElement("a");
@@ -214,6 +239,7 @@ $("export").addEventListener("click", () => {
   link.download = "reel-pace-data.json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), MINUTE);
+  render();
 });
 
 $("reset").addEventListener("click", () => {
@@ -228,9 +254,16 @@ $("reset").addEventListener("click", () => {
   render();
 });
 
+syncStorage();
 render();
 setInterval(() => render(Date.now(), false), 1000);
+window.addEventListener("storage", (event) => {
+  if ((event.key === KEY || event.key === null) && event.storageArea === localStorage && syncStorage()) render();
+});
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) render();
+  if (!document.hidden) {
+    syncStorage();
+    render();
+  }
 });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(console.error);
