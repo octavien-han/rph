@@ -145,9 +145,11 @@ public struct PaceSummary {
         today = trackedPace(from: dayStart, through: now)
         week = trackedPace(from: calendar.dateInterval(of: .weekOfYear, for: now)?.start ?? dayStart, through: now)
         history = (0..<7).compactMap { offset in
-            guard let day = calendar.date(byAdding: .day, value: -offset, to: dayStart),
-                  let next = calendar.date(byAdding: .day, value: 1, to: day) else { return nil }
-            return Day(date: day, pace: trackedPace(from: day, through: min(now, next), inclusive: offset == 0))
+            guard let day = calendar.date(byAdding: .day, value: -offset, to: now),
+                  let next = calendar.date(byAdding: .day, value: 1 - offset, to: now) else { return nil }
+            let start = calendar.startOfDay(for: day)
+            let end = calendar.startOfDay(for: next)
+            return Day(date: start, pace: trackedPace(from: start, through: min(now, end), inclusive: offset == 0))
         }
     }
 }

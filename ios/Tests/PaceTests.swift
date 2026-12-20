@@ -23,6 +23,31 @@ final class PaceTests: XCTestCase {
         XCTAssertEqual(stats.history[1].pace.perHour, 60)
     }
 
+    func testHistoryAcrossMidnightDaylightSavingTransition() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "America/Sao_Paulo"))
+        let previousMidnight = try XCTUnwrap(calendar.date(from: DateComponents(year: 2018, month: 11, day: 3)))
+        let todayStart = try XCTUnwrap(calendar.date(from: DateComponents(year: 2018, month: 11, day: 4, hour: 1)))
+        let now = todayStart.addingTimeInterval(1_800)
+        XCTAssertEqual(calendar.startOfDay(for: now), todayStart)
+        XCTAssertEqual(calendar.component(.hour, from: todayStart), 1)
+
+        var record = TrackingRecord()
+        let started = previousMidnight.addingTimeInterval(900)
+        record.start(at: started)
+        record.heartbeat(at: previousMidnight.addingTimeInterval(1_800), detectedReel: true)
+        record.heartbeat(at: todayStart, detectedReel: true)
+        record.stop(at: now)
+
+        let history = PaceSummary(record: record, now: now, calendar: calendar).history
+        XCTAssertEqual(history[0].date, todayStart)
+        XCTAssertEqual(history[0].pace.count, 1)
+        XCTAssertEqual(history[0].pace.seconds, 1_800)
+        XCTAssertEqual(history[1].date, previousMidnight)
+        XCTAssertEqual(history[1].pace.count, 1)
+        XCTAssertEqual(history[1].pace.seconds, todayStart.timeIntervalSince(started))
+    }
+
     func testExpiredSessionAndRecovery() {
         let start = Date(timeIntervalSince1970: 1_750_000_000)
         var record = TrackingRecord()
