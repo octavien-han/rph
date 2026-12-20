@@ -10,15 +10,12 @@ export function stopIfIdle(session, now, idleMinutes) {
 }
 
 export function dayStart(time) {
-  const day = new Date(time);
-  day.setHours(0, 0, 0, 0);
-  return +day;
+  return shiftDay(time, 0);
 }
 
 export function shiftDay(time, days) {
   const date = new Date(time);
-  date.setDate(date.getDate() + days);
-  return +date;
+  return +new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 }
 
 export function weekStart(time) {

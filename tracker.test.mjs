@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import JSZip from "./jszip.min.js";
 import { dayStart, GRACE, inferSessions, shiftDay, stopIfIdle, summarize, weekStart } from "./stats.mjs";
 import { parseWatchTimestamps, readInstagramFiles } from "./instagram.mjs";
@@ -12,6 +13,21 @@ test("splits session time and timestamped reels at local midnight", () => {
   assert.equal(weekStart(shiftDay(midnight, 6)), midnight);
   assert.equal(weekStart(shiftDay(midnight, 7)), shiftDay(midnight, 7));
   assert.equal(dayStart(midnight + 50_000), midnight);
+});
+
+test("a skipped midnight does not shift adjacent days or the week start", () => {
+  const result = spawnSync(process.execPath, ["--input-type=module", "-e", `
+    import assert from "node:assert/strict";
+    import { dayStart, shiftDay, weekStart } from "./stats.mjs";
+    const sunday = dayStart(+new Date(2024, 8, 8, 12));
+    const monday = +new Date(2024, 8, 9);
+    assert.equal(new Date(sunday).getHours(), 1);
+    assert.equal(shiftDay(sunday, 1), monday);
+    assert.equal(shiftDay(monday, -1), sunday);
+    assert.equal(monday - sunday, 23 * 3_600_000);
+    assert.equal(weekStart(sunday), +new Date(2024, 8, 2));
+  `], { cwd: new URL(".", import.meta.url), env: { ...process.env, TZ: "America/Santiago" }, encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
 });
 
 test("calculates the rolling rate using only tracked time inside the window", () => {
