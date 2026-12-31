@@ -108,6 +108,24 @@ private struct Dashboard: View {
                     } footer: {
                         Text("Open Instagram Reels after starting. RPH estimates reel changes on the entire screen while broadcasting. Stop when you leave Reels.")
                     }
+                    Section("Recent detections") {
+                        let detections = model.record.recentDetections()
+                        if detections.isEmpty {
+                            Text("No detections in the latest broadcast.").foregroundStyle(.secondary)
+                        }
+                        ForEach(detections) { detection in
+                            LabeledContent {
+                                if let gap = detection.gap {
+                                    Text("\(gap, format: .number.precision(.fractionLength(0...1))) s since previous")
+                                } else {
+                                    Text("First in session")
+                                }
+                            } label: {
+                                Text(detection.timestamp, format: .dateTime.month(.abbreviated).day().hour().minute().second())
+                                    .monospacedDigit()
+                            }
+                        }
+                    }
                 }
                 .navigationTitle("Reels per hour")
             }

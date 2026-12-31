@@ -63,6 +63,29 @@ final class PaceTests: XCTestCase {
         XCTAssertNil(record.activeSession(at: restart.addingTimeInterval(12)))
     }
 
+    func testRecentDetectionsOnlyShowsLatestSessionNewestFirst() {
+        var record = TrackingRecord()
+        let start = Date(timeIntervalSinceReferenceDate: 1_000)
+        XCTAssertTrue(record.recentDetections().isEmpty)
+        record.start(at: start)
+        record.heartbeat(at: start.addingTimeInterval(1), detectedReel: true)
+        record.stop(at: start.addingTimeInterval(2))
+
+        let next = start.addingTimeInterval(10)
+        let times = [1.0, 4.0, 9.0].map { next.addingTimeInterval($0) }
+        record.start(at: next)
+        XCTAssertTrue(record.recentDetections().isEmpty)
+        for time in times { record.heartbeat(at: time, detectedReel: true) }
+        let active = record.recentDetections()
+        XCTAssertEqual(active.map(\.timestamp), Array(times.reversed()))
+        XCTAssertEqual(active.map(\.gap), [5, 3, nil])
+
+        record.stop(at: next.addingTimeInterval(12))
+        let last = record.recentDetections(limit: 2)
+        XCTAssertEqual(last.map(\.timestamp), Array(times.suffix(2).reversed()))
+        XCTAssertEqual(last.map(\.gap), [5, 3])
+    }
+
     func testCompactRecordRoundTripAndEightDayRetention() throws {
         var base = TrackingRecord()
         let start = Date(timeIntervalSince1970: 1_750_000_000)

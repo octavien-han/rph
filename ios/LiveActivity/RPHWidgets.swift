@@ -35,13 +35,16 @@ private struct RPHLiveWidget: Widget {
                     Text(context.isStale ? "Open RPH to refresh" : "RPH Screen Broadcast").font(.caption)
                 }
             } compactLeading: {
+                rate(context).font(.caption2)
+            } compactTrailing: {
                 Text("\(context.state.count)").monospacedDigit()
                     .accessibilityLabel("\(context.state.count) reels")
-            } compactTrailing: {
-                rate(context).font(.caption2)
             } minimal: {
-                Image(systemName: "play.rectangle")
-                    .accessibilityLabel("Reels per hour")
+                Text(context.state.perHour, format: .number.grouping(.never).precision(.fractionLength(0)))
+                    .font(.caption2.weight(.semibold).monospacedDigit())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .accessibilityLabel("\(context.state.perHour, format: .number.precision(.fractionLength(0))) reels per hour")
             }
         }
     }
