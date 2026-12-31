@@ -18,7 +18,7 @@ private struct RPHLiveWidget: Widget {
                 VStack(alignment: .leading) {
                     Text("Reels per hour").font(.headline)
                     Text(context.isStale ? "Last reported · open RPH"
-                         : context.state.isTracking ? "\(context.state.count) detected" : "Waiting for broadcast")
+                         : context.state.isTracking ? reelCount(context.state.count) : "Waiting for broadcast")
                         .font(.caption)
                 }
                 Spacer()
@@ -29,7 +29,7 @@ private struct RPHLiveWidget: Widget {
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) { rate(context) }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Text("\(context.state.count) detected")
+                    Text(reelCount(context.state.count))
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     Text(context.isStale ? "Open RPH to refresh" : "RPH Screen Broadcast").font(.caption)
@@ -58,6 +58,10 @@ private struct RPHLiveWidget: Widget {
     private func rate(_ context: ActivityViewContext<RPHActivity>) -> some View {
         Text("\(context.state.perHour, format: .number.precision(.fractionLength(0))) RPH")
             .monospacedDigit()
+    }
+
+    private func reelCount(_ count: Int) -> LocalizedStringKey {
+        count == 1 ? "1 reel" : "\(count) reels"
     }
 }
 
