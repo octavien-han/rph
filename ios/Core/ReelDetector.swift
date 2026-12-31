@@ -6,6 +6,7 @@ public struct ReelDetector {
         let baseline: [UInt8]
         let started: Double
         var settledSince: Double
+        var separatedSince: Double
         var hasVerticalMotion: Bool
     }
 
@@ -40,16 +41,25 @@ public struct ReelDetector {
         }
 
         if var candidate = transition {
-            if time - candidate.started > 1.6 {
+            let age = time - candidate.started
+            let strongSeparation: Double = 65
+            let superseded = age > 0.65 && change > 55
+                && difference(candidate.baseline, previous, shift: 0) < strongSeparation
+            if age > 1.6 || superseded {
                 transition = nil
             } else {
                 candidate.hasVerticalMotion = candidate.hasVerticalMotion || verticalMotion
+                let separation = difference(candidate.baseline, frame, shift: 0)
                 if change > 10 { candidate.settledSince = time }
-                if time - candidate.settledSince >= 0.24 {
+                if separation < strongSeparation || change > min(40, separation * 0.5) {
+                    candidate.separatedSince = time
+                }
+                let settled = time - candidate.settledSince >= 0.24
+                let movingButDistinct = time - candidate.separatedSince >= 0.36
+                if settled || movingButDistinct {
                     transition = nil
                     let threshold: Double = candidate.hasVerticalMotion ? 16 : 23
-                    if difference(candidate.baseline, frame, shift: 0) >= threshold,
-                       time - lastCount >= 0.9 {
+                    if separation >= threshold, time - lastCount >= 0.9 {
                         lastCount = time
                         return true
                     }
@@ -61,7 +71,8 @@ public struct ReelDetector {
         }
         if change >= 23 || verticalMotion {
             transition = Transition(
-                baseline: previous, started: time, settledSince: time, hasVerticalMotion: verticalMotion
+                baseline: previous, started: time, settledSince: time, separatedSince: time,
+                hasVerticalMotion: verticalMotion
             )
         }
         return false

@@ -82,4 +82,21 @@ final class ReelDetectorTests: XCTestCase {
             XCTAssertEqual(count, reel)
         }
     }
+
+    func testNewReelCanKeepMovingAfterTheTransition() {
+        var detector = ReelDetector()
+        let levels: [UInt8] = [40, 175, 150, 175, 150, 175, 150]
+        XCTAssertEqual(levels.enumerated().map { index, level in
+            detector.ingest([UInt8](repeating: level, count: frameSize), at: Double(index) * 0.15)
+        }, [false, false, false, false, true, false, false])
+    }
+
+    func testLargeCutSupersedesOlderUnsettledMotion() {
+        var detector = ReelDetector()
+        let levels: [UInt8] = [40, 75, 60, 75, 60, 75, 60, 75, 180, 155, 180, 155, 180]
+        XCTAssertEqual(levels.enumerated().compactMap { index, level in
+            detector.ingest([UInt8](repeating: level, count: frameSize), at: Double(index) * 0.15)
+                ? index : nil
+        }, [11])
+    }
 }
