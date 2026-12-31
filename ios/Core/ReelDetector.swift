@@ -44,20 +44,21 @@ public struct ReelDetector {
         if var candidate = transition {
             let age = time - candidate.started
             let strongSeparation: Double = 65
+            let separation = difference(candidate.baseline, frame, shift: 0)
+            candidate.hasVerticalMotion = candidate.hasVerticalMotion || verticalMotion
+            let threshold: Double = candidate.hasVerticalMotion ? 16 : 23
             let superseded = age > 0.65 && change > 55
                 && difference(candidate.baseline, previous, shift: 0) < strongSeparation
             if age > 1.6 || superseded {
                 transition = nil
+                if separation < threshold { return false }
             } else {
-                candidate.hasVerticalMotion = candidate.hasVerticalMotion || verticalMotion
-                let separation = difference(candidate.baseline, frame, shift: 0)
                 if change > 10 { candidate.settledSince = time }
                 if verticalMotion || separation < strongSeparation || change > min(40, separation * 0.5) {
                     candidate.separatedSince = time
                 }
                 let settled = time - candidate.settledSince >= 0.24
                 let movingButDistinct = time - candidate.separatedSince >= 0.36
-                let threshold: Double = candidate.hasVerticalMotion ? 16 : 23
                 if settled || movingButDistinct {
                     if separation < threshold {
                         transition = nil

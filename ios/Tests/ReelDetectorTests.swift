@@ -122,4 +122,12 @@ final class ReelDetectorTests: XCTestCase {
         }
         XCTAssertEqual(counts.count, 1)
     }
+
+    func testLateSnapBackToOriginalReelDoesNotCount() {
+        var detector = ReelDetector()
+        let levels: [UInt8] = [40, 100, 115, 100, 115, 100, 40, 40, 40, 40]
+        XCTAssertFalse(levels.enumerated().map { index, level in
+            detector.ingest([UInt8](repeating: level, count: frameSize), at: Double(index) * 0.15)
+        }.contains(true))
+    }
 }
