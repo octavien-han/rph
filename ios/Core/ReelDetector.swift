@@ -15,6 +15,7 @@ public struct ReelDetector {
     private var previous: [UInt8]?
     private var previousTime: Double?
     private var transition: Transition?
+    private var ignoringPan = false
     private var lastCount = -Double.infinity
 
     public init() {}
@@ -23,6 +24,7 @@ public struct ReelDetector {
         previous = nil
         previousTime = nil
         transition = nil
+        ignoringPan = false
     }
 
     public mutating func ingest(_ frame: [UInt8], at time: Double) -> Bool {
@@ -42,8 +44,17 @@ public struct ReelDetector {
             return shifted < 16 && shifted < change * 0.55
         }
 
+        if ignoringPan {
+            if verticalMotion { return false }
+            ignoringPan = false
+        }
         if var candidate = transition {
             let age = time - candidate.started
+            if age > 2.5 {
+                transition = nil
+                ignoringPan = verticalMotion
+                return false
+            }
             let strongSeparation: Double = 65
             let separation = difference(candidate.baseline, frame, shift: 0)
             candidate.hasVerticalMotion = candidate.hasVerticalMotion || verticalMotion

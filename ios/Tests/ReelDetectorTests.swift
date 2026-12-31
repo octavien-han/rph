@@ -149,4 +149,22 @@ final class ReelDetectorTests: XCTestCase {
         }
         XCTAssertEqual(counts, [frames.count - 2])
     }
+
+    func testLongCameraPanDoesNotCountAsANewReel() {
+        var detector = ReelDetector()
+        let pan = (0...33).map { texturedFrame(offset: $0 * 4) }
+        let frames = pan + Array(repeating: pan[33], count: 4)
+        XCTAssertFalse(frames.enumerated().contains { index, frame in
+            detector.ingest(frame, at: Double(index) * 0.15)
+        })
+    }
+
+    private func texturedFrame(offset: Int) -> [UInt8] {
+        (0..<frameSize).map { pixel in
+            var value = UInt32(pixel + offset * ReelDetector.width)
+            value = ((value >> 16) ^ value) &* 0x045D9F3B
+            value = ((value >> 16) ^ value) &* 0x045D9F3B
+            return 145 + UInt8(((value >> 16) ^ value) % 96)
+        }
+    }
 }
