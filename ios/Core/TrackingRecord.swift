@@ -9,6 +9,12 @@ public struct TrackingRecord: Codable {
         public var expiry: Date { lastSeen.addingTimeInterval(45) }
     }
 
+    public struct Detection: Identifiable {
+        public let id: Int
+        public let timestamp: Date
+        public let gap: TimeInterval?
+    }
+
     public private(set) var reels: [Date] = []
     public private(set) var sessions: [Session] = []
 
@@ -45,6 +51,21 @@ public struct TrackingRecord: Codable {
     public func activeSession(at now: Date) -> Session? {
         guard let session = sessions.last, session.ended == nil, now < session.expiry else { return nil }
         return session
+    }
+
+    public func recentDetections(limit: Int = 50) -> [Detection] {
+        guard limit > 0, let session = sessions.last else { return [] }
+        let first = firstIndex { $0 >= session.started }
+        let end = session.ended ?? session.lastSeen
+        let last = firstIndex { $0 > end }
+        guard first < last else { return [] }
+        return (max(first, last - limit)..<last).reversed().map { index in
+            Detection(
+                id: index,
+                timestamp: reels[index],
+                gap: index > first ? reels[index].timeIntervalSince(reels[index - 1]) : nil
+            )
+        }
     }
 
     public mutating func start(at now: Date) {

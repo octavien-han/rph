@@ -7,14 +7,15 @@ import WidgetKit
 
 final class SampleHandler: RPBroadcastSampleHandler {
     private enum LiveEvent {
-        case update(ActivityContent<RPHActivity.ContentState>)
+        case update(ActivityContent<RPHActivity.ContentState>, Date)
         case end
     }
 
     private let store = SharedConfiguration.makeStore()
     private let queue = DispatchQueue(label: "RPHSampleHandler")
     private var heartbeat: DispatchSourceTimer?
-    private let liveEvents = AsyncStream<LiveEvent>.makeStream(bufferingPolicy: .bufferingNewest(1))
+    private var liveEvents: AsyncStream<LiveEvent>.Continuation?
+    private var liveTask: Task<Void, Never>?
     private var detector = ReelDetector()
     private var record = TrackingRecord()
     private var lastSampleTime = -Double.infinity
@@ -33,11 +34,16 @@ final class SampleHandler: RPBroadcastSampleHandler {
             running = true
             detector = ReelDetector()
             lastSampleTime = -.infinity
-            let stream = liveEvents.stream
-            Task {
+            liveTask?.cancel()
+            let (stream, continuation) = AsyncStream<LiveEvent>.makeStream(bufferingPolicy: .bufferingNewest(1))
+            liveEvents = continuation
+            liveTask = Task {
+                RPHActivity.log.info("Broadcast Live Activity consumer started")
                 for await event in stream {
+                    guard !Task.isCancelled else { return }
                     switch event {
-                    case .update(let content): await RPHActivity.update(content)
+                    case .update(let content, let observedAt):
+                        await RPHActivity.update(content, observedAt: observedAt)
                     case .end: await RPHActivity.end()
                     }
                 }
@@ -70,8 +76,9 @@ final class SampleHandler: RPBroadcastSampleHandler {
                 }
             }
             running = false
-            liveEvents.continuation.yield(.end)
-            liveEvents.continuation.finish()
+            liveEvents?.yield(.end)
+            liveEvents?.finish()
+            liveEvents = nil
         }
     }
 
@@ -96,16 +103,20 @@ final class SampleHandler: RPBroadcastSampleHandler {
         record.heartbeat(at: Date(), detectedReel: detectedReel)
         do {
             try store.save(record)
-            publish()
+            publish(detectedReel: detectedReel)
         } catch {
+            RPHActivity.log.error("Broadcast could not save tracking data: \(error.localizedDescription, privacy: .private)")
             running = false
             finishBroadcastWithError(error)
         }
     }
 
-    private func publish() {
+    private func publish(detectedReel: Bool = false) {
+        let now = Date()
+        let content = RPHActivity.content(for: record, at: now)
+        RPHActivity.log.info("Broadcast saved snapshot; count=\(content.state.count, privacy: .public), detectedReel=\(detectedReel, privacy: .public)")
         SharedConfiguration.postChange()
-        liveEvents.continuation.yield(.update(RPHActivity.content(for: record, at: Date())))
+        liveEvents?.yield(.update(content, now))
     }
 
     private func downsample(_ buffer: CVPixelBuffer) -> [UInt8]? {

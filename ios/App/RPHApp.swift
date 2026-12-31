@@ -34,7 +34,7 @@ private final class DashboardModel: ObservableObject {
                 guard UIApplication.shared.applicationState == .active else { return }
                 prepareActivity(at: now)
             } else {
-                await RPHActivity.update(content)
+                await RPHActivity.update(content, observedAt: now)
             }
         } else if let activity = Activity<RPHActivity>.activities.first,
                   activity.content.state.isTracking || activity.content.staleDate.map({ now >= $0 }) == true {
@@ -52,9 +52,11 @@ private final class DashboardModel: ObservableObject {
                 _ = try Activity.request(
                     attributes: RPHActivity(), content: RPHActivity.content(for: record, at: now), pushType: nil
                 )
+                RPHActivity.log.info("Host requested a Live Activity")
             }
             liveMessage = record.activeSession(at: now) == nil ? "Ready. Start Screen Broadcast within 90 seconds." : nil
         } catch {
+            RPHActivity.log.error("Host could not request a Live Activity: \(error.localizedDescription, privacy: .public)")
             liveMessage = "Couldn’t start a Live Activity. Open RPH and try again."
         }
     }
@@ -107,6 +109,24 @@ private struct Dashboard: View {
                         if let error = model.storageError { Text(error).foregroundStyle(.red) }
                     } footer: {
                         Text("Open Instagram Reels after starting. RPH estimates reel changes on the entire screen while broadcasting. Stop when you leave Reels.")
+                    }
+                    Section("Recent detections") {
+                        let detections = model.record.recentDetections()
+                        if detections.isEmpty {
+                            Text("No detections in the latest broadcast.").foregroundStyle(.secondary)
+                        }
+                        ForEach(detections) { detection in
+                            LabeledContent {
+                                if let gap = detection.gap {
+                                    Text("\(gap, format: .number.precision(.fractionLength(0...1))) s since previous")
+                                } else {
+                                    Text("First in session")
+                                }
+                            } label: {
+                                Text(detection.timestamp, format: .dateTime.month(.abbreviated).day().hour().minute().second())
+                                    .monospacedDigit()
+                            }
+                        }
                     }
                 }
                 .navigationTitle("Reels per hour")

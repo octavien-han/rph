@@ -6,12 +6,16 @@ public struct ReelDetector {
         let baseline: [UInt8]
         let started: Double
         var settledSince: Double
+        var separatedSince: Double
         var hasVerticalMotion: Bool
+        var lastVerticalMotion = -Double.infinity
+        var waitingForCooldown = false
     }
 
     private var previous: [UInt8]?
     private var previousTime: Double?
     private var transition: Transition?
+    private var ignoringPan = false
     private var lastCount = -Double.infinity
 
     public init() {}
@@ -20,6 +24,7 @@ public struct ReelDetector {
         previous = nil
         previousTime = nil
         transition = nil
+        ignoringPan = false
     }
 
     public mutating func ingest(_ frame: [UInt8], at time: Double) -> Bool {
@@ -39,19 +44,46 @@ public struct ReelDetector {
             return shifted < 16 && shifted < change * 0.55
         }
 
+        if let candidate = transition, time - candidate.started > 2.5 {
+            transition = nil
+            ignoringPan = true
+        }
+        if ignoringPan {
+            if verticalMotion { return false }
+            ignoringPan = false
+        }
         if var candidate = transition {
-            if time - candidate.started > 1.6 {
+            let age = time - candidate.started
+            let strongSeparation: Double = 65
+            let separation = difference(candidate.baseline, frame, shift: 0)
+            candidate.hasVerticalMotion = candidate.hasVerticalMotion || verticalMotion
+            let threshold: Double = candidate.hasVerticalMotion ? 16 : 23
+            if verticalMotion && separation >= threshold { candidate.lastVerticalMotion = time }
+            let expired = age > 1.6 && (separation < threshold || time - candidate.lastVerticalMotion > 0.5)
+            let superseded = age > 0.65 && change > 55
+                && difference(candidate.baseline, previous, shift: 0) < strongSeparation
+            if expired || superseded {
                 transition = nil
+                if separation < threshold { return false }
             } else {
-                candidate.hasVerticalMotion = candidate.hasVerticalMotion || verticalMotion
                 if change > 10 { candidate.settledSince = time }
-                if time - candidate.settledSince >= 0.24 {
-                    transition = nil
-                    let threshold: Double = candidate.hasVerticalMotion ? 16 : 23
-                    if difference(candidate.baseline, frame, shift: 0) >= threshold,
-                       time - lastCount >= 0.9 {
+                if verticalMotion || separation < strongSeparation || change > min(40, separation * 0.5) {
+                    candidate.separatedSince = time
+                }
+                let settled = time - candidate.settledSince >= 0.24
+                let movingButDistinct = time - candidate.separatedSince >= 0.36
+                if settled || movingButDistinct {
+                    if separation < threshold {
+                        transition = nil
+                    } else if time - lastCount >= 0.9 {
+                        transition = nil
                         lastCount = time
                         return true
+                    } else if !settled || candidate.waitingForCooldown {
+                        candidate.waitingForCooldown = true
+                        transition = candidate
+                    } else {
+                        transition = nil
                     }
                 } else {
                     transition = candidate
@@ -61,7 +93,8 @@ public struct ReelDetector {
         }
         if change >= 23 || verticalMotion {
             transition = Transition(
-                baseline: previous, started: time, settledSince: time, hasVerticalMotion: verticalMotion
+                baseline: previous, started: time, settledSince: time, separatedSince: time,
+                hasVerticalMotion: verticalMotion
             )
         }
         return false

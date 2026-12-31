@@ -18,7 +18,7 @@ private struct RPHLiveWidget: Widget {
                 VStack(alignment: .leading) {
                     Text("Reels per hour").font(.headline)
                     Text(context.isStale ? "Last reported · open RPH"
-                         : context.state.isTracking ? "\(context.state.count) detected" : "Waiting for broadcast")
+                         : context.state.isTracking ? reelCount(context.state.count) : "Waiting for broadcast")
                         .font(.caption)
                 }
                 Spacer()
@@ -29,19 +29,28 @@ private struct RPHLiveWidget: Widget {
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) { rate(context) }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Text("\(context.state.count) detected")
+                    Text(reelCount(context.state.count))
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     Text(context.isStale ? "Open RPH to refresh" : "RPH Screen Broadcast").font(.caption)
                 }
             } compactLeading: {
+                rate(context).font(.caption2)
+            } compactTrailing: {
                 Text("\(context.state.count)").monospacedDigit()
                     .accessibilityLabel("\(context.state.count) reels")
-            } compactTrailing: {
-                rate(context).font(.caption2)
             } minimal: {
-                Image(systemName: "play.rectangle")
-                    .accessibilityLabel("Reels per hour")
+                VStack(spacing: 0) {
+                    Text(context.state.perHour, format: .number.grouping(.never).precision(.fractionLength(0)))
+                        .font(.caption2.weight(.semibold))
+                    Text(context.state.count, format: .number.grouping(.never))
+                        .font(.system(size: 8, weight: .medium))
+                }
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(context.state.perHour, format: .number.precision(.fractionLength(0))) reels per hour, \(context.state.count) reels this session")
             }
         }
     }
@@ -49,6 +58,10 @@ private struct RPHLiveWidget: Widget {
     private func rate(_ context: ActivityViewContext<RPHActivity>) -> some View {
         Text("\(context.state.perHour, format: .number.precision(.fractionLength(0))) RPH")
             .monospacedDigit()
+    }
+
+    private func reelCount(_ count: Int) -> LocalizedStringKey {
+        count == 1 ? "1 reel" : "\(count) reels"
     }
 }
 
