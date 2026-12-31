@@ -130,4 +130,23 @@ final class ReelDetectorTests: XCTestCase {
             detector.ingest([UInt8](repeating: level, count: frameSize), at: Double(index) * 0.15)
         }.contains(true))
     }
+
+    func testReelCountsAfterVerticalPanOutlastsTransitionTimeout() {
+        var detector = ReelDetector()
+        let width = ReelDetector.width
+        let old = [UInt8](repeating: 20, count: frameSize)
+        func pan(_ shift: Int) -> [UInt8] {
+            (0..<frameSize).map { ((($0 / width + shift) / 4).isMultiple(of: 2)) ? 170 : 190 }
+        }
+        let new = pan(0)
+        let swipe = [16, 32].map { shift in
+            Array(old.dropFirst(shift * width)) + Array(new.prefix(shift * width))
+        }
+        let panning = (0...10).map { pan($0 * 4) }
+        let frames = [old] + swipe + panning + Array(repeating: pan(40), count: 3)
+        let counts = frames.enumerated().compactMap { index, frame in
+            detector.ingest(frame, at: Double(index) * 0.15) ? index : nil
+        }
+        XCTAssertEqual(counts, [frames.count - 2])
+    }
 }

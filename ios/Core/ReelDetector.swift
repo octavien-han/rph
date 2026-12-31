@@ -8,6 +8,7 @@ public struct ReelDetector {
         var settledSince: Double
         var separatedSince: Double
         var hasVerticalMotion: Bool
+        var lastVerticalMotion = -Double.infinity
         var waitingForCooldown = false
     }
 
@@ -47,9 +48,11 @@ public struct ReelDetector {
             let separation = difference(candidate.baseline, frame, shift: 0)
             candidate.hasVerticalMotion = candidate.hasVerticalMotion || verticalMotion
             let threshold: Double = candidate.hasVerticalMotion ? 16 : 23
+            if verticalMotion && separation >= threshold { candidate.lastVerticalMotion = time }
+            let expired = age > 1.6 && (separation < threshold || time - candidate.lastVerticalMotion > 0.5)
             let superseded = age > 0.65 && change > 55
                 && difference(candidate.baseline, previous, shift: 0) < strongSeparation
-            if age > 1.6 || superseded {
+            if expired || superseded {
                 transition = nil
                 if separation < threshold { return false }
             } else {
