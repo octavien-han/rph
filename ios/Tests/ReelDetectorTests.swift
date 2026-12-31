@@ -99,4 +99,13 @@ final class ReelDetectorTests: XCTestCase {
                 ? index : nil
         }, [11])
     }
+
+    func testMovingReelReadyDuringCooldownStillCounts() {
+        var detector = ReelDetector()
+        let levels: [UInt8] = [30, 220, 220, 220, 65, 40, 65, 40, 40, 40, 40]
+        XCTAssertEqual(levels.enumerated().compactMap { index, level in
+            detector.ingest([UInt8](repeating: level, count: frameSize), at: Double(index) * 0.15)
+                ? index : nil
+        }, [3, 10])
+    }
 }

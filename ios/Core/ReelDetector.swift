@@ -8,6 +8,7 @@ public struct ReelDetector {
         var settledSince: Double
         var separatedSince: Double
         var hasVerticalMotion: Bool
+        var waitingForCooldown = false
     }
 
     private var previous: [UInt8]?
@@ -56,12 +57,19 @@ public struct ReelDetector {
                 }
                 let settled = time - candidate.settledSince >= 0.24
                 let movingButDistinct = time - candidate.separatedSince >= 0.36
+                let threshold: Double = candidate.hasVerticalMotion ? 16 : 23
                 if settled || movingButDistinct {
-                    transition = nil
-                    let threshold: Double = candidate.hasVerticalMotion ? 16 : 23
-                    if separation >= threshold, time - lastCount >= 0.9 {
+                    if separation < threshold {
+                        transition = nil
+                    } else if time - lastCount >= 0.9 {
+                        transition = nil
                         lastCount = time
                         return true
+                    } else if !settled || candidate.waitingForCooldown {
+                        candidate.waitingForCooldown = true
+                        transition = candidate
+                    } else {
+                        transition = nil
                     }
                 } else {
                     transition = candidate
