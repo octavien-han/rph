@@ -34,7 +34,7 @@ private final class DashboardModel: ObservableObject {
                 guard UIApplication.shared.applicationState == .active else { return }
                 prepareActivity(at: now)
             } else {
-                await RPHActivity.update(content)
+                await RPHActivity.update(content, observedAt: now)
             }
         } else if let activity = Activity<RPHActivity>.activities.first,
                   activity.content.state.isTracking || activity.content.staleDate.map({ now >= $0 }) == true {
@@ -52,9 +52,11 @@ private final class DashboardModel: ObservableObject {
                 _ = try Activity.request(
                     attributes: RPHActivity(), content: RPHActivity.content(for: record, at: now), pushType: nil
                 )
+                RPHActivity.log.info("Host requested a Live Activity")
             }
             liveMessage = record.activeSession(at: now) == nil ? "Ready. Start Screen Broadcast within 90 seconds." : nil
         } catch {
+            RPHActivity.log.error("Host could not request a Live Activity: \(error.localizedDescription, privacy: .public)")
             liveMessage = "Couldn’t start a Live Activity. Open RPH and try again."
         }
     }

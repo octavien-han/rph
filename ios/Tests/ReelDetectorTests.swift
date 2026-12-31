@@ -68,4 +68,18 @@ final class ReelDetectorTests: XCTestCase {
             detector.ingest($0.element, at: Double($0.offset) * 0.15)
         }, Array(repeating: false, count: 5))
     }
+
+    func testContinuousFramesCountSuccessiveReelsWithoutResetting() {
+        var detector = ReelDetector()
+        let levels: [UInt8] = [30, 205, 60, 240]
+        var count = 0
+        for (reel, level) in levels.enumerated() {
+            let frame = [UInt8](repeating: level, count: frameSize)
+            for sample in 0..<8 {
+                let time = Double(reel * 8 + sample) * 0.15
+                if detector.ingest(frame, at: time) { count += 1 }
+            }
+            XCTAssertEqual(count, reel)
+        }
+    }
 }
