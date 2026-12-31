@@ -159,6 +159,20 @@ final class ReelDetectorTests: XCTestCase {
         })
     }
 
+    func testSimilarLookingReelAfterLongPanCountsAgainstLatestFrame() {
+        let old = [UInt8](repeating: 20, count: frameSize)
+        let next = [UInt8](repeating: 24, count: frameSize)
+        for panLength in [17, 33] {
+            var detector = ReelDetector()
+            let pan = (0..<panLength).map { texturedFrame(offset: $0 * 4) }
+            let frames = [old] + pan + Array(repeating: next, count: 4)
+            let counts = frames.enumerated().compactMap { index, frame in
+                detector.ingest(frame, at: Double(index) * 0.15) ? index : nil
+            }
+            XCTAssertEqual(counts, [frames.count - 2])
+        }
+    }
+
     private func texturedFrame(offset: Int) -> [UInt8] {
         (0..<frameSize).map { pixel in
             var value = UInt32(pixel + offset * ReelDetector.width)

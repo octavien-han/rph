@@ -44,17 +44,16 @@ public struct ReelDetector {
             return shifted < 16 && shifted < change * 0.55
         }
 
+        if let candidate = transition, time - candidate.started > 2.5 {
+            transition = nil
+            ignoringPan = true
+        }
         if ignoringPan {
             if verticalMotion { return false }
             ignoringPan = false
         }
         if var candidate = transition {
             let age = time - candidate.started
-            if age > 2.5 {
-                transition = nil
-                ignoringPan = verticalMotion
-                return false
-            }
             let strongSeparation: Double = 65
             let separation = difference(candidate.baseline, frame, shift: 0)
             candidate.hasVerticalMotion = candidate.hasVerticalMotion || verticalMotion
