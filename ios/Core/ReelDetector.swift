@@ -52,7 +52,7 @@ public struct ReelDetector {
                 candidate.hasVerticalMotion = candidate.hasVerticalMotion || verticalMotion
                 let separation = difference(candidate.baseline, frame, shift: 0)
                 if change > 10 { candidate.settledSince = time }
-                if separation < strongSeparation || change > min(40, separation * 0.5) {
+                if verticalMotion || separation < strongSeparation || change > min(40, separation * 0.5) {
                     candidate.separatedSince = time
                 }
                 let settled = time - candidate.settledSince >= 0.24

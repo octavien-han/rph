@@ -108,4 +108,18 @@ final class ReelDetectorTests: XCTestCase {
                 ? index : nil
         }, [3, 10])
     }
+
+    func testSlowVerticalSwipeCountsOnlyOnce() {
+        var detector = ReelDetector()
+        let old = [UInt8](repeating: 15, count: frameSize)
+        let new = [UInt8](repeating: 190, count: frameSize)
+        let positions = [0, 0] + Array(stride(from: 4, to: ReelDetector.height, by: 4))
+            + Array(repeating: ReelDetector.height, count: 6)
+        let counts = positions.enumerated().compactMap { index, shift in
+            let rows = shift * ReelDetector.width
+            let frame = Array(old.dropFirst(rows)) + Array(new.prefix(rows))
+            return detector.ingest(frame, at: Double(index) * 0.15) ? index : nil
+        }
+        XCTAssertEqual(counts.count, 1)
+    }
 }
