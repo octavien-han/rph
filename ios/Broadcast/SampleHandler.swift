@@ -14,7 +14,7 @@ final class SampleHandler: RPBroadcastSampleHandler {
     private let store = SharedConfiguration.makeStore()
     private let queue = DispatchQueue(label: "RPHSampleHandler")
     private var heartbeat: DispatchSourceTimer?
-    private let liveEvents = AsyncStream<LiveEvent>.makeStream()
+    private let liveEvents = AsyncStream<LiveEvent>.makeStream(bufferingPolicy: .bufferingNewest(1))
     private var detector = ReelDetector()
     private var record = TrackingRecord()
     private var lastSampleTime = -Double.infinity
