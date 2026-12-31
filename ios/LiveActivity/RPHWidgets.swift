@@ -40,11 +40,17 @@ private struct RPHLiveWidget: Widget {
                 Text("\(context.state.count)").monospacedDigit()
                     .accessibilityLabel("\(context.state.count) reels")
             } minimal: {
-                Text(context.state.perHour, format: .number.grouping(.never).precision(.fractionLength(0)))
-                    .font(.caption2.weight(.semibold).monospacedDigit())
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-                    .accessibilityLabel("\(context.state.perHour, format: .number.precision(.fractionLength(0))) reels per hour")
+                VStack(spacing: 0) {
+                    Text(context.state.perHour, format: .number.grouping(.never).precision(.fractionLength(0)))
+                        .font(.caption2.weight(.semibold))
+                    Text(context.state.count, format: .number.grouping(.never))
+                        .font(.system(size: 8, weight: .medium))
+                }
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(context.state.perHour, format: .number.precision(.fractionLength(0))) reels per hour, \(context.state.count) reels this session")
             }
         }
     }
